@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل الأسهم | Damodaran 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--surface:#0d1526;--surface2:#111d35;--border:#1e3054;--accent:#00d4ff;--accent2:#0077ff;--text:#e8f4ff;--muted:#6a8aaa;--cheap:#00e676;--fair:#f5c842;--expensive:#ff4444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03)1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03)1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.container{max-width:1140px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1}
+header{text-align:center;margin-bottom:2.2rem}
+.logo{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:4px;opacity:0.7;margin-bottom:0.4rem}
+h1{font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#e8f4ff 0%,var(--accent) 60%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;margin-bottom:0.4rem}
+.subtitle{color:var(--muted);font-size:0.88rem}
+.source-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.25);border-radius:20px;padding:0.28rem 1rem;font-size:0.73rem;color:var(--fair);margin-top:0.5rem}
+.tabs{display:flex;gap:0.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab-btn{padding:0.55rem 1.2rem;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:0.87rem;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;border-radius:6px 6px 0 0;white-space:nowrap}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(0,212,255,0.05)}
+.tab-btn:hover:not(.active){color:var(--text)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.7rem;margin-bottom:1.4rem;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.35}
+.card-title{font-size:0.97rem;font-weight:600;color:var(--accent);margin-bottom:1.3rem;display:flex;align-items:center;gap:0.5rem;justify-content:space-between}
+.ctl{display:flex;align-items:center;gap:0.5rem}
+.icon{width:26px;height:26px;background:rgba(0,212,255,0.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.85rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.9rem}
+.field{display:flex;flex-direction:column;gap:0.35rem}
+label{font-size:0.78rem;color:var(--muted);font-weight:500}
+.required::after{content:' *';color:var(--accent)}
+input,select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.62rem 0.85rem;color:var(--text);font-family:inherit;font-size:0.88rem;width:100%;transition:border-color 0.2s,box-shadow 0.2s;direction:ltr;text-align:left}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,0.1)}
+input::placeholder{color:var(--muted);opacity:0.5}
+select option{background:var(--surface2)}
+.hint{font-size:0.7rem;color:var(--muted);opacity:0.7}
+.sector-info{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:10px;padding:0.9rem 1.1rem;margin-top:0.9rem;font-size:0.8rem;color:var(--muted);display:none;line-height:1.7}
+.sector-info.visible{display:block}
+.sector-info strong{color:var(--accent)}
+.btn-row{display:flex;gap:0.7rem;margin-top:1.4rem;flex-wrap:wrap}
+.btn{padding:0.7rem 1.5rem;border-radius:10px;border:none;font-family:inherit;font-size:0.87rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;flex:1;min-width:120px}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,212,255,0.3)}
+.btn-save{background:rgba(0,230,118,0.12);border:1px solid rgba(0,230,118,0.35);color:var(--cheap)}
+.btn-save:hover{background:rgba(0,230,118,0.2)}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:rgba(255,68,68,0.1);border:1px solid rgba(255,68,68,0.3);color:var(--expensive);font-size:0.78rem;padding:0.38rem 0.85rem;border-radius:7px;cursor:pointer;font-family:inherit;font-weight:600;transition:all 0.2s}
+.btn-danger:hover{background:rgba(255,68,68,0.2)}
+.btn-load{background:rgba(0,119,255,0.1);border:1px solid rgba(0,119,255,0.3);color:#7ab8ff;font-size:0.78rem;padding:0.38rem 0.85rem;border-radius:7px;cursor:pointer;font-family:inherit;font-weight:600;transition:all 0.2s}
+.btn-load:hover{background:rgba(0,119,255,0.2)}
+.btn-sm{padding:0.36rem 0.8rem;font-size:0.76rem;border-radius:7px}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.7rem 1.4rem;font-size:0.86rem;opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:rgba(0,230,118,0.4);color:var(--cheap)}
+.toast.error{border-color:rgba(255,68,68,0.4);color:var(--expensive)}
+.toast.info{border-color:rgba(0,212,255,0.4);color:var(--accent)}
+#results{display:none}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;flex-wrap:wrap;gap:1rem}
+.stock-name-display{font-size:1.25rem;font-weight:700}
+.verdict{display:inline-flex;align-items:center;gap:0.5rem;padding:0.48rem 1.1rem;border-radius:50px;font-weight:700;font-size:0.97rem}
+.verdict.cheap{background:rgba(0,230,118,0.12);border:1px solid rgba(0,230,118,0.4);color:var(--cheap)}
+.verdict.fair{background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.4);color:var(--fair)}
+.verdict.expensive{background:rgba(255,68,68,0.12);border:1px solid rgba(255,68,68,0.4);color:var(--expensive)}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.9rem;margin-bottom:1.4rem}
+.metric-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;transition:transform 0.2s}
+.metric-card:hover{transform:translateY(-2px)}
+.metric-label{font-size:0.72rem;color:var(--muted);margin-bottom:0.35rem;font-family:'JetBrains Mono',monospace;letter-spacing:1px}
+.metric-value{font-size:1.9rem;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.3rem}
+.metric-sub{font-size:0.72rem;color:var(--muted)}
+.metric-bar{height:3px;background:var(--border);border-radius:3px;margin-top:0.75rem;overflow:hidden}
+.metric-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;width:0%}
+.val-cheap{color:var(--cheap)}.val-fair{color:var(--fair)}.val-exp{color:var(--expensive)}.val-neutral{color:var(--accent)}
+.breakdown{background:var(--surface2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1.4rem}
+.breakdown table{width:100%;border-collapse:collapse}
+.breakdown th{background:rgba(0,212,255,0.06);padding:0.65rem 1.1rem;text-align:right;font-size:0.75rem;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border)}
+.breakdown td{padding:0.8rem 1.1rem;font-size:0.85rem;border-bottom:1px solid rgba(30,48,84,0.5)}
+.breakdown tr:last-child td{border-bottom:none}
+.breakdown tr:hover td{background:rgba(0,212,255,0.03)}
+.td-label{color:var(--muted)}.td-value{font-family:'JetBrains Mono',monospace;font-weight:600}.td-bench{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.77rem}
+.interp-box{background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.12);border-radius:12px;padding:1.1rem 1.3rem}
+.interp-title{font-size:0.75rem;color:var(--accent);font-weight:600;margin-bottom:0.65rem;letter-spacing:1px;text-transform:uppercase}
+.interp-text{font-size:0.85rem;line-height:1.8;color:#b0c8e0}
+.sector-badge{display:inline-flex;align-items:center;gap:0.35rem;background:rgba(0,119,255,0.1);border:1px solid rgba(0,119,255,0.25);border-radius:6px;padding:0.22rem 0.65rem;font-size:0.76rem;color:#7ab8ff}
+.error-msg{color:var(--expensive);font-size:0.8rem;margin-top:0.3rem;display:none}
+.formula-toggle{background:none;border:none;color:var(--muted);font-size:0.78rem;cursor:pointer;font-family:inherit;padding:0;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}
+.formula-toggle:hover{color:var(--accent)}
+.formula-body{display:none;margin-top:0.75rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.9rem;font-size:0.8rem;line-height:2;color:var(--muted);font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left}
+.formula-body.open{display:block}
+.formula-highlight{color:var(--accent);font-weight:600}
+.portfolio-empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.portfolio-empty .pe-icon{font-size:2.3rem;margin-bottom:0.7rem}
+.stock-list{display:flex;flex-direction:column;gap:0.7rem}
+.stock-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:0.95rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;transition:border-color 0.2s}
+.stock-item:hover{border-color:rgba(0,212,255,0.3)}
+.si-name{font-weight:700;font-size:0.93rem}
+.si-sector{font-size:0.71rem;color:var(--muted);margin-top:0.12rem}
+.si-metrics{display:flex;gap:1.1rem;flex-wrap:wrap}
+.si-metric{text-align:center}
+.si-metric-val{font-family:'JetBrains Mono',monospace;font-size:0.86rem;font-weight:600}
+.si-metric-lbl{font-size:0.66rem;color:var(--muted);margin-top:0.1rem}
+.si-date{font-size:0.68rem;color:var(--muted);opacity:0.55;white-space:nowrap}
+.si-actions{display:flex;gap:0.45rem;margin-right:auto}
+.bench-wrap{overflow-x:auto}
+.bench-table{width:100%;border-collapse:collapse;font-size:0.8rem;min-width:750px}
+.bench-table th{background:rgba(0,212,255,0.06);padding:0.6rem 0.9rem;text-align:right;color:var(--muted);font-size:0.72rem;border-bottom:1px solid var(--border);white-space:nowrap}
+.bench-table td{padding:0.68rem 0.9rem;border-bottom:1px solid rgba(30,48,84,0.35);vertical-align:middle}
+.bench-table tr:last-child td{border-bottom:none}
+.bench-table tr:hover td{background:rgba(0,212,255,0.03)}
+.bt-mono{font-family:'JetBrains Mono',monospace;font-size:0.77rem}
+.note-box{margin-top:1.1rem;background:rgba(245,200,66,0.05);border:1px solid rgba(245,200,66,0.18);border-radius:10px;padding:0.95rem 1.1rem;font-size:0.79rem;color:var(--muted);line-height:1.9}
+.damo-tag{display:inline-block;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:4px;padding:0.08rem 0.45rem;font-size:0.67rem;color:var(--accent);font-family:'JetBrains Mono',monospace;vertical-align:middle}
+.group-header td{background:rgba(0,212,255,0.04)!important;font-weight:700;font-size:0.72rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;padding:0.45rem 0.9rem!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp 0.32s ease forwards}
+.d1{animation-delay:0.04s;opacity:0}.d2{animation-delay:0.09s;opacity:0}.d3{animation-delay:0.14s;opacity:0}
+@media(max-width:600px){h1{font-size:1.6rem}.metrics-grid{grid-template-columns:1fr 1fr}.metric-value{font-size:1.45rem}.si-metrics{gap:0.7rem}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">Stock Valuation Analyzer · Damodaran Global 2026</div>
+  <h1>محلل تقييم الأسهم</h1>
+  <p class="subtitle">PEG · PEGY · مكرر الربح — 25 قطاعاً بمعايير Damodaran العالمية</p>
+  <div class="source-badge">📊 Damodaran NYU Stern · يناير 2026 · 5,994 شركة عالمياً</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab(event,'calc')">📊 حساب التقييم</button>
+  <button class="tab-btn" onclick="switchTab(event,'portfolio')">💼 محفظتي <span id="portfolioCount" style="background:rgba(0,212,255,0.15);border-radius:10px;padding:0.08rem 0.45rem;font-size:0.7rem;margin-right:0.25rem">0</span></button>
+  <button class="tab-btn" onclick="switchTab(event,'benchmarks')">📋 المعايير العالمية</button>
+</div>
+
+<!-- ═══ TAB 1 ═══ -->
+<div id="tab-calc" class="tab-panel active">
+  <div class="card">
+    <div class="card-title"><div class="ctl"><span class="icon">📊</span> بيانات السهم</div></div>
+    <div class="form-grid">
+      <div class="field"><label class="required">اسم / رمز السهم</label><input type="text" id="stockName" placeholder="مثال: أرامكو 2222"></div>
+      <div class="field">
+        <label class="required">القطاع</label>
+        <select id="sector" onchange="updateSectorInfo()">
+          <option value="">— اختر القطاع —</option>
+          <optgroup label="⛽ الطاقة والموارد">
+            <option value="oil_integrated">النفط والغاز — متكامل (أرامكو، شيفرون)</option>
+            <option value="oil_ep">النفط والغاز — إنتاج واستكشاف (E&P)</option>
+            <option value="oil_services">خدمات ومعدات النفط (Oilfield Services)</option>
+            <option value="coal">الفحم والطاقة ذات الصلة</option>
+            <option value="renewable">الطاقة المتجددة والخضراء</option>
+          </optgroup>
+          <optgroup label="🏦 الخدمات المالية">
+            <option value="bank_major">البنوك الكبرى (Money Center)</option>
+            <option value="bank_regional">البنوك الإقليمية والمتوسطة</option>
+            <option value="insurance">التأمين (عام / تكافل)</option>
+            <option value="investment">إدارة الاستثمار والوساطة</option>
+          </optgroup>
+          <optgroup label="💻 التقنية">
+            <option value="software_sys">البرمجيات — تطبيقات ونظم (SaaS/ERP)</option>
+            <option value="software_internet">البرمجيات — إنترنت وسحابة</option>
+            <option value="semiconductor">أشباه الموصلات (Semiconductors)</option>
+            <option value="computer_services">خدمات الحاسوب والتقنية</option>
+            <option value="telecom_equip">معدات الاتصالات</option>
+          </optgroup>
+          <optgroup label="🏥 الرعاية الصحية">
+            <option value="pharma">الأدوية والصيدلة</option>
+            <option value="biotech">التقنية الحيوية (Biotech)</option>
+            <option value="hospitals">المستشفيات ومرافق الرعاية</option>
+            <option value="healthcare_prod">منتجات الرعاية الصحية (أجهزة طبية)</option>
+          </optgroup>
+          <optgroup label="🏗️ العقارات والبناء">
+            <option value="reit">صناديق الاستثمار العقاري (REIT)</option>
+            <option value="realestate_dev">تطوير العقارات والبناء</option>
+            <option value="homebuilding">المنازل والإسكان</option>
+          </optgroup>
+          <optgroup label="⚙️ الصناعة والمواد">
+            <option value="chemical_basic">الكيماويات الأساسية (Basic Chemicals)</option>
+            <option value="metals_mining">المعادن والتعدين</option>
+            <option value="machinery">الماكينات والمعدات الصناعية</option>
+            <option value="aerospace">الفضاء والدفاع</option>
+            <option value="engineering">الهندسة والإنشاء</option>
+            <option value="steel">الحديد والصلب</option>
+          </optgroup>
+          <optgroup label="🛒 الاستهلاك والتجزئة">
+            <option value="retail_general">تجزئة عامة (General Retail)</option>
+            <option value="retail_grocery">تجزئة الغذاء والبقالة</option>
+            <option value="food_processing">تصنيع الغذاء والمشروبات</option>
+            <option value="restaurant">المطاعم والضيافة</option>
+            <option value="apparel">الملابس والأزياء</option>
+            <option value="hotel_gaming">الفنادق والسياحة والترفيه</option>
+          </optgroup>
+          <optgroup label="📡 الاتصالات والإعلام">
+            <option value="telecom_wireless">الاتصالات اللاسلكية</option>
+            <option value="telecom_services">خدمات الاتصالات (ثابت/إنترنت)</option>
+            <option value="entertainment">الترفيه والإعلام</option>
+          </optgroup>
+          <optgroup label="💡 المرافق والبنية التحتية">
+            <option value="power_utility">المرافق العامة — كهرباء وطاقة</option>
+            <option value="water_utility">المرافق العامة — مياه</option>
+            <option value="transport">النقل والشحن</option>
+            <option value="transport_rail">السكك الحديدية</option>
+          </optgroup>
+          <optgroup label="🌾 أخرى">
+            <option value="farming">الزراعة والأغذية الزراعية</option>
+            <option value="education">التعليم</option>
+            <option value="auto">السيارات والمركبات</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label class="required">سعر السهم (ريال)</label><input type="number" id="price" placeholder="0.00" min="0" step="0.01"></div>
+      <div class="field"><label class="required">ربحية السهم EPS (ريال)</label><input type="number" id="eps" placeholder="0.00" step="0.01"><span class="hint">صافي الأرباح السنوية ÷ عدد الأسهم</span></div>
+      <div class="field"><label class="required">معدل نمو الأرباح المتوقع (%)</label><input type="number" id="growth" placeholder="مثال: 12" min="0.1" max="200" step="0.1"><span class="hint">النمو السنوي المتوقع خلال 3–5 سنوات</span></div>
+      <div class="field"><label>توزيعات الأرباح السنوية (ريال)</label><input type="number" id="dividend" placeholder="0.00 — اختياري" min="0" step="0.01"><span class="hint">لحساب PEGY وعائد التوزيعات</span></div>
+    </div>
+    <div id="sectorInfo" class="sector-info"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="calculate()">🔍 احسب التقييم</button>
+      <button class="btn btn-save" id="saveBtn" style="display:none" onclick="saveStock()">💾 حفظ في المحفظة</button>
+      <button class="btn btn-secondary" onclick="resetForm()">↺ مسح</button>
+    </div>
+    <div id="errorMsg" class="error-msg">⚠ الرجاء تعبئة الحقول المطلوبة (الاسم، القطاع، السعر، EPS، النمو)</div>
+  </div>
+
+  <div id="results">
+    <div class="card animate d1">
+      <div class="results-header">
+        <div>
+          <div style="font-size:0.73rem;color:var(--muted);margin-bottom:0.22rem">نتيجة التحليل</div>
+          <div class="stock-name-display" id="displayName">—</div>
+          <div style="margin-top:0.38rem" id="displaySector"></div>
+        </div>
+        <div id="mainVerdict"></div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">P/E · مكرر الربح</div><div class="metric-value" id="peValue">—</div><div class="metric-sub" id="peSub">—</div><div class="metric-bar"><div class="metric-bar-fill" id="peBar"></div></div></div>
+        <div class="metric-card"><div class="metric-label">PEG · نسبة النمو</div><div class="metric-value" id="pegValue">—</div><div class="metric-sub" id="pegSub">—</div><div class="metric-bar"><div class="metric-bar-fill" id="pegBar"></div></div></div>
+        <div class="metric-card"><div class="metric-label">PEGY · مع التوزيعات</div><div class="metric-value" id="pegyValue">—</div><div class="metric-sub" id="pegySub">—</div><div class="metric-bar"><div class="metric-bar-fill" id="pegyBar"></div></div></div>
+        <div class="metric-card"><div class="metric-label">عائد التوزيعات</div><div class="metric-value" id="yieldValue">—</div><div class="metric-sub" id="yieldSub">—</div><div class="metric-bar"><div class="metric-bar-fill" id="yieldBar"></div></div></div>
+      </div>
+    </div>
+    <div class="card animate d2">
+      <div class="card-title"><div class="ctl"><span class="icon">📋</span> تفاصيل مقارنةً بمعايير Damodaran</div></div>
+      <div class="breakdown"><table><thead><tr><th>المؤشر</th><th>قيمة السهم</th><th>معيار Damodaran العالمي</th><th>التقييم</th></tr></thead><tbody id="breakdownBody"></tbody></table></div>
+      <button class="formula-toggle" onclick="toggleFormulas()"><span id="formulaArrow">▶</span> عرض الصيغ الحسابية</button>
+      <div class="formula-body" id="formulaBody">
+        <span class="formula-highlight">P/E</span>      = سعر السهم ÷ EPS<br>
+        <span class="formula-highlight">PEG</span>      = P/E ÷ معدل نمو الأرباح (%)<br>
+        <span class="formula-highlight">PEGY</span>     = P/E ÷ (معدل النمو % + عائد التوزيعات %)<br>
+        <span class="formula-highlight">Div Yield</span> = (التوزيعات ÷ السعر) × 100<br>
+        <span style="color:var(--muted);font-size:0.75rem">Source: Damodaran NYU — pedata.html — January 2026</span>
+      </div>
+    </div>
+    <div class="card animate d3">
+      <div class="card-title"><div class="ctl"><span class="icon">💡</span> التحليل والتفسير</div></div>
+      <div class="interp-box"><div class="interp-title">الخلاصة التحليلية</div><div class="interp-text" id="interpretation">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 2 ═══ -->
+<div id="tab-portfolio" class="tab-panel">
+  <div class="card">
+    <div class="card-title">
+      <div class="ctl"><span class="icon">💼</span> الأسهم المحفوظة</div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllStocks()">🗑 حذف الكل</button>
+    </div>
+    <div id="portfolioList"></div>
+  </div>
+</div>
+
+<!-- ═══ TAB 3 ═══ -->
+<div id="tab-benchmarks" class="tab-panel">
+  <div class="card">
+    <div class="card-title"><div class="ctl"><span class="icon">📋</span> المعايير العالمية — Damodaran NYU · يناير 2026</div></div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.7">
+      جميع الأرقام مأخوذة مباشرةً من <strong style="color:var(--fair)">Damodaran (NYU Stern)</strong> — يناير 2026،
+      تشمل <strong style="color:var(--text)">5,994 شركة مدرجة عالمياً</strong>.
+      المصدر: <span style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--accent)">pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/pedata.html</span>
+    </p>
+    <div class="bench-wrap"><table class="bench-table" id="benchTable"></table></div>
+    <div class="note-box" id="benchNotes"></div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+//  SECTORS — مبني على Damodaran January 2026 (pedata.html)
+//
+//  الحقول:
+//  label      : الاسم العربي
+//  emoji      : الأيقونة
+//  group      : المجموعة (للتبويب في جدول المعايير)
+//  forwardPE  : Forward PE من Damodaran
+//  peRange    : نطاق معقول [min, max] (Forward PE ± هامش)
+//  pegActual  : PEG Ratio الفعلي من Damodaran
+//  pegFair    : الحد الذي نعتبر فوقه السهم "غالياً"
+//  pegyFair   : نفسه لـ PEGY
+//  damoRow    : اسم الصف في Damodaran
+//  note       : ملاحظة مهمة للمستخدم
+// ══════════════════════════════════════════════════════════════════════
+const SECTORS = {
+
+  // ── الطاقة ──────────────────────────────────────────────────────
+  oil_integrated:{
+    label:'النفط والغاز — متكامل',emoji:'🛢️',group:'الطاقة والموارد',
+    forwardPE:21.9, peRange:[12,25], pegActual:4.60, pegFair:3.5, pegyFair:2.5,
+    damoRow:'Oil/Gas (Integrated) — Forward PE: 21.9 | PEG: 4.60 | Growth: 4.1%',
+    note:'PEG مرتفع لأن نمو الأرباح بطيء (4.1%). الشركات المتكاملة (أرامكو، إكسون) مستقرة لكن نموها محدود.'
+  },
+  oil_ep:{
+    label:'النفط والغاز — إنتاج واستكشاف',emoji:'⛽',group:'الطاقة والموارد',
+    forwardPE:16.1, peRange:[10,22], pegActual:2.59, pegFair:2.2, pegyFair:1.8,
+    damoRow:'Oil/Gas (E&P) — Forward PE: 16.1 | PEG: 2.59 | Growth: 4.9%',
+    note:'أكثر دورية من المتكامل. PEG < 2 جيد هنا. راقب أسعار النفط كمتغير خارجي.'
+  },
+  oil_services:{
+    label:'خدمات ومعدات النفط',emoji:'🔧',group:'الطاقة والموارد',
+    forwardPE:21.2, peRange:[12,28], pegActual:5.60, pegFair:4.0, pegyFair:3.0,
+    damoRow:'Oilfield Svcs/Equip — Forward PE: 21.2 | PEG: 5.60 | Growth: 3.5%',
+    note:'PEG مرتفع جداً (5.60) لأن نمو الأرباح بطيء (3.5%). قارن بالشركات المماثلة لا بالمعيار المطلق.'
+  },
+  coal:{
+    label:'الفحم والطاقة التقليدية',emoji:'⚫',group:'الطاقة والموارد',
+    forwardPE:34.4, peRange:[10,25], pegActual:0.88, pegFair:1.2, pegyFair:1.0,
+    damoRow:'Coal & Related Energy — Forward PE: 34.4 | PEG: 0.88 | Growth: 22.5%',
+    note:'PEG منخفض (0.88) بسبب نمو متوقع قوي (22.5%). لكن المخاطر البيئية والتنظيمية مرتفعة.'
+  },
+  renewable:{
+    label:'الطاقة المتجددة والخضراء',emoji:'🌱',group:'الطاقة والموارد',
+    forwardPE:42.7, peRange:[20,60], pegActual:3.34, pegFair:3.0, pegyFair:2.5,
+    damoRow:'Green & Renewable Energy — Forward PE: 42.7 | PEG: 3.34 | Growth: 7.8%',
+    note:'مكررات مرتفعة مع نمو متواضع نسبياً (7.8%). يُقيَّم جزئياً على رهانات المستقبل لا الأرباح الحالية.'
+  },
+
+  // ── المالية ─────────────────────────────────────────────────────
+  bank_major:{
+    label:'البنوك الكبرى',emoji:'🏦',group:'الخدمات المالية',
+    forwardPE:13.0, peRange:[9,18], pegActual:1.03, pegFair:1.3, pegyFair:0.9,
+    damoRow:'Bank (Money Center) — Forward PE: 13.0 | PEG: 1.03 | Growth: 13.7%',
+    note:'PEG قريب من 1 — تقييم عادل عالمياً. البنوك الكبرى ذات توزيعات جيدة، لذا PEGY < 0.9 ممتاز.'
+  },
+  bank_regional:{
+    label:'البنوك الإقليمية والمتوسطة',emoji:'🏧',group:'الخدمات المالية',
+    forwardPE:11.0, peRange:[8,16], pegActual:0.90, pegFair:1.2, pegyFair:0.9,
+    damoRow:'Banks (Regional) — Forward PE: 11.0 | PEG: 0.90 | Growth: 14.0%',
+    note:'PEG أقل من 1 في المتوسط! البنوك الإقليمية أرخص تاريخياً من الكبرى. توزيعاتها داعم مهم.'
+  },
+  insurance:{
+    label:'التأمين والتكافل',emoji:'🛡️',group:'الخدمات المالية',
+    forwardPE:16.4, peRange:[10,22], pegActual:0.77, pegFair:1.2, pegyFair:1.0,
+    damoRow:'Insurance (Prop/Cas.) — Forward PE: 16.4 | PEG: 0.77 | Growth: 15.3%',
+    note:'PEG منخفض (0.77) — قطاع ذو تقييم جذاب تاريخياً. التكافل الإسلامي قد يختلف قليلاً في الهوامش.'
+  },
+  investment:{
+    label:'إدارة الاستثمار والوساطة',emoji:'📈',group:'الخدمات المالية',
+    forwardPE:19.9, peRange:[12,26], pegActual:0.98, pegFair:1.3, pegyFair:1.0,
+    damoRow:'Brokerage & Investment Banking — Forward PE: 19.9 | PEG: 0.98 | Growth: 20.3%',
+    note:'نمو قوي (20.3%) مع PEG قريب من 1. قطاع حساس لدورات السوق والتقلبات.'
+  },
+
+  // ── التقنية ─────────────────────────────────────────────────────
+  software_sys:{
+    label:'البرمجيات — تطبيقات ونظم (SaaS)',emoji:'💻',group:'التقنية',
+    forwardPE:34.1, peRange:[20,55], pegActual:1.65, pegFair:2.2, pegyFair:2.0,
+    damoRow:'Software (System & Application) — Forward PE: 34.1 | PEG: 1.65 | Growth: 22.8%',
+    note:'PEG معقول (1.65) رغم المكررات المرتفعة — النمو 22.8% يبرر ذلك. SaaS يستحق علاوة على التقنية التقليدية.'
+  },
+  software_internet:{
+    label:'البرمجيات — إنترنت وسحابة',emoji:'☁️',group:'التقنية',
+    forwardPE:64.8, peRange:[30,90], pegActual:1.67, pegFair:2.2, pegyFair:2.0,
+    damoRow:'Software (Internet) — Forward PE: 64.8 | PEG: 1.67 | Growth: 20.9%',
+    note:'مكررات مرتفعة جداً لكن PEG معقول (1.67). ركّز على PEG لا P/E في هذا القطاع.'
+  },
+  semiconductor:{
+    label:'أشباه الموصلات (Semiconductors)',emoji:'🔬',group:'التقنية',
+    forwardPE:37.3, peRange:[22,60], pegActual:2.13, pegFair:2.5, pegyFair:2.2,
+    damoRow:'Semiconductor — Forward PE: 37.3 | PEG: 2.13 | Growth: 22.9%',
+    note:'دوري رغم النمو القوي. PEG 2.13 معقول للقطاع. الشركات الرائدة (NVIDIA) تتداول بعلاوة كبيرة.'
+  },
+  computer_services:{
+    label:'خدمات الحاسوب والتقنية',emoji:'🖥️',group:'التقنية',
+    forwardPE:56.5, peRange:[20,70], pegActual:2.11, pegFair:2.5, pegyFair:2.2,
+    damoRow:'Computer Services — Forward PE: 56.5 | PEG: 2.11 | Growth: 12.3%',
+    note:'Forward PE مرتفع جداً — الشركات الخاسرة تشوّه المتوسط. ركّز على PEG للشركات الرابحة فقط.'
+  },
+  telecom_equip:{
+    label:'معدات الاتصالات',emoji:'📡',group:'التقنية',
+    forwardPE:39.5, peRange:[20,55], pegActual:0.87, pegFair:1.3, pegyFair:1.1,
+    damoRow:'Telecom. Equipment — Forward PE: 39.5 | PEG: 0.87 | Growth: 40.3%',
+    note:'PEG منخفض جداً (0.87) لأن نمو الأرباح المتوقع مرتفع (40%). راجع الافتراضات بعناية.'
+  },
+
+  // ── الرعاية الصحية ──────────────────────────────────────────────
+  pharma:{
+    label:'الأدوية والصيدلة',emoji:'💊',group:'الرعاية الصحية',
+    forwardPE:24.2, peRange:[15,35], pegActual:1.40, pegFair:1.8, pegyFair:1.5,
+    damoRow:'Drugs (Pharmaceutical) — Forward PE: 24.2 | PEG: 1.40 | Growth: 17.8%',
+    note:'PEG معقول (1.40). الأدوية تتأثر بانتهاء براءات الاختراع — عامل خطر مهم لا يظهر في PEG.'
+  },
+  biotech:{
+    label:'التقنية الحيوية (Biotech)',emoji:'🧬',group:'الرعاية الصحية',
+    forwardPE:63.8, peRange:[25,100], pegActual:0.84, pegFair:1.5, pegyFair:1.3,
+    damoRow:'Drugs (Biotechnology) — Forward PE: 63.8 | PEG: 0.84 | Growth: 38.1%',
+    note:'PEG < 1 لأن توقعات النمو مرتفعة جداً (38%). معظم الشركات خاسرة حالياً — المخاطرة عالية جداً.'
+  },
+  hospitals:{
+    label:'المستشفيات ومرافق الرعاية',emoji:'🏥',group:'الرعاية الصحية',
+    forwardPE:15.6, peRange:[11,22], pegActual:1.04, pegFair:1.4, pegyFair:1.2,
+    damoRow:'Hospitals/Healthcare Facilities — Forward PE: 15.6 | PEG: 1.04 | Growth: 15.0%',
+    note:'PEG معقول جداً (1.04). نمو مستقر مدعوم بالطلب الديموغرافي. خيار أكثر أماناً من Biotech.'
+  },
+  healthcare_prod:{
+    label:'منتجات الرعاية الصحية (أجهزة طبية)',emoji:'🩺',group:'الرعاية الصحية',
+    forwardPE:42.3, peRange:[22,55], pegActual:2.74, pegFair:3.0, pegyFair:2.5,
+    damoRow:'Healthcare Products — Forward PE: 42.3 | PEG: 2.74 | Growth: 11.1%',
+    note:'مكررات مرتفعة مع نمو متوسط (11%). الأجهزة الطبية تقبل علاوة بسبب الهوامش المرتفعة والموت التقنيكي البطيء.'
+  },
+
+  // ── العقارات ─────────────────────────────────────────────────────
+  reit:{
+    label:'صناديق الاستثمار العقاري (REIT)',emoji:'🏢',group:'العقارات والبناء',
+    forwardPE:45.1, peRange:[30,65], pegActual:6.55, pegFair:5.0, pegyFair:3.5,
+    damoRow:'R.E.I.T. — Forward PE: 45.1 | PEG: 6.55 | Growth: 4.3%',
+    note:'⚠ تحذير: P/E وPEG مضللان في REIT — استخدم P/FFO بدلاً. PEG مرتفع لأن نمو EPS بطيء (4.3%). التوزيعات هي العائد الرئيسي.'
+  },
+  realestate_dev:{
+    label:'تطوير العقارات والبناء',emoji:'🏗️',group:'العقارات والبناء',
+    forwardPE:12.3, peRange:[8,18], pegActual:1.33, pegFair:1.8, pegyFair:1.4,
+    damoRow:'Real Estate (Operations & Services) — Forward PE: ~12 | PEG: ~1.33',
+    note:'مكررات منخفضة نسبياً. التطوير العقاري حساس للفائدة والدورة الاقتصادية.'
+  },
+  homebuilding:{
+    label:'المنازل والإسكان',emoji:'🏠',group:'العقارات والبناء',
+    forwardPE:14.4, peRange:[8,18], pegActual:5.72, pegFair:4.0, pegyFair:3.0,
+    damoRow:'Homebuilding — Forward PE: 14.3 | PEG: 5.72 | Growth: 2.0%',
+    note:'PEG مرتفع جداً (5.72) لأن نمو الأرباح بطيء (2%). مكرر الربح المنخفض هو المؤشر الأفضل هنا.'
+  },
+
+  // ── الصناعة والمواد ──────────────────────────────────────────────
+  chemical_basic:{
+    label:'الكيماويات الأساسية',emoji:'⚗️',group:'الصناعة والمواد',
+    forwardPE:22.8, peRange:[12,30], pegActual:0.93, pegFair:1.3, pegyFair:1.0,
+    damoRow:'Chemical (Basic) — Forward PE: 22.8 | PEG: 0.93 | Growth: 19.8%',
+    note:'PEG < 1 مع نمو قوي متوقع (19.8%). دوري — النمو قد لا يتحقق في كل الأوقات.'
+  },
+  metals_mining:{
+    label:'المعادن والتعدين',emoji:'⛏️',group:'الصناعة والمواد',
+    forwardPE:29.8, peRange:[15,40], pegActual:0.86, pegFair:1.3, pegyFair:1.1,
+    damoRow:'Metals & Mining — Forward PE: 29.8 | PEG: 0.86 | Growth: 34.4%',
+    note:'PEG منخفض (0.86) بسبب توقعات نمو قوية (34.4%). دوري جداً — تقدير النمو أمر بالغ الصعوبة.'
+  },
+  machinery:{
+    label:'الماكينات والمعدات الصناعية',emoji:'⚙️',group:'الصناعة والمواد',
+    forwardPE:24.1, peRange:[15,32], pegActual:1.97, pegFair:2.2, pegyFair:1.8,
+    damoRow:'Machinery — Forward PE: 24.1 | PEG: 1.97 | Growth: 13.6%',
+    note:'PEG معقول (1.97) مع نمو متوسط (13.6%). قطاع مستقر نسبياً مرتبط بالتصنيع العالمي.'
+  },
+  aerospace:{
+    label:'الفضاء والدفاع',emoji:'✈️',group:'الصناعة والمواد',
+    forwardPE:45.9, peRange:[25,60], pegActual:1.41, pegFair:1.8, pegyFair:1.5,
+    damoRow:'Aerospace/Defense — Forward PE: 45.9 | PEG: 1.41 | Growth: 25.0%',
+    note:'نمو قوي (25%) يبرر المكررات المرتفعة. PEG معقول (1.41). الدفاع مدعوم بالإنفاق الحكومي.'
+  },
+  engineering:{
+    label:'الهندسة والإنشاء',emoji:'🏛️',group:'الصناعة والمواد',
+    forwardPE:28.1, peRange:[16,38], pegActual:1.18, pegFair:1.6, pegyFair:1.3,
+    damoRow:'Engineering/Construction — Forward PE: 28.1 | PEG: 1.18 | Growth: 21.0%',
+    note:'PEG جيد (1.18) مع نمو قوي (21%). هوامش منخفضة لكن حجم أعمال ضخم. راقب الديون.'
+  },
+  steel:{
+    label:'الحديد والصلب',emoji:'🔩',group:'الصناعة والمواد',
+    forwardPE:16.9, peRange:[10,22], pegActual:1.50, pegFair:1.8, pegyFair:1.4,
+    damoRow:'Steel — Forward PE: 16.9 | PEG: 1.50 | Growth: 16.0%',
+    note:'مكررات منخفضة مع PEG معقول (1.50). دوري مرتبط بالبناء والبنية التحتية.'
+  },
+
+  // ── الاستهلاك والتجزئة ───────────────────────────────────────────
+  retail_general:{
+    label:'تجزئة عامة',emoji:'🛒',group:'الاستهلاك والتجزئة',
+    forwardPE:24.0, peRange:[14,35], pegActual:2.86, pegFair:3.0, pegyFair:2.5,
+    damoRow:'Retail (General) — Forward PE: 24.0 | PEG: 2.86 | Growth: 11.7%',
+    note:'PEG مرتفع نسبياً (2.86) مع نمو متوسط (11.7%). التجزئة الرقمية تتداول بعلاوة على التقليدية.'
+  },
+  retail_grocery:{
+    label:'تجزئة الغذاء والبقالة',emoji:'🛍️',group:'الاستهلاك والتجزئة',
+    forwardPE:14.3, peRange:[10,20], pegActual:2.27, pegFair:2.5, pegyFair:2.0,
+    damoRow:'Retail (Grocery and Food) — Forward PE: 14.3 | PEG: 2.27 | Growth: 11.1%',
+    note:'مكررات منخفضة دفاعية. PEG مرتفع بسبب بطء النمو. هوامش ربح ضيقة جداً.'
+  },
+  food_processing:{
+    label:'تصنيع الغذاء والمشروبات',emoji:'🥤',group:'الاستهلاك والتجزئة',
+    forwardPE:17.2, peRange:[12,24], pegActual:1.70, pegFair:2.0, pegyFair:1.6,
+    damoRow:'Beverage (Soft) — Forward PE: 23.7 | PEG: 1.70 | Food Processing: PEG: 6.21',
+    note:'تباين كبير: المشروبات (PEG 1.70) مقابل الأغذية (PEG 6.21 بسبب نمو بطيء 2.7%). استخدم المشروبات كمرجع لأفضل الشركات.'
+  },
+  restaurant:{
+    label:'المطاعم والضيافة',emoji:'🍽️',group:'الاستهلاك والتجزئة',
+    forwardPE:31.9, peRange:[18,45], pegActual:9.29, pegFair:6.0, pegyFair:5.0,
+    damoRow:'Restaurant/Dining — Forward PE: 31.9 | PEG: 9.29 | Growth: 3.5%',
+    note:'⚠ PEG مرتفع جداً (9.29) لأن نمو الأرباح بطيء (3.5%). لا تستخدم PEG كمعيار رئيسي هنا — ركّز على P/S والهوامش.'
+  },
+  apparel:{
+    label:'الملابس والأزياء',emoji:'👗',group:'الاستهلاك والتجزئة',
+    forwardPE:24.9, peRange:[15,35], pegActual:1.99, pegFair:2.2, pegyFair:1.8,
+    damoRow:'Apparel — Forward PE: 24.9 | PEG: 1.99 | Growth: 13.6%',
+    note:'PEG معقول (1.99). قطاع متأثر بالموضة والعلامات التجارية — اتساع الخندق (moat) مهم جداً.'
+  },
+  hotel_gaming:{
+    label:'الفنادق والسياحة والترفيه',emoji:'🏨',group:'الاستهلاك والتجزئة',
+    forwardPE:29.1, peRange:[16,42], pegActual:1.82, pegFair:2.2, pegyFair:1.8,
+    damoRow:'Hotel/Gaming — Forward PE: 29.1 | PEG: 1.82 | Growth: 13.6%',
+    note:'PEG معقول (1.82). قطاع تعافى بعد كوفيد. رؤية 2030 تجعل هذا القطاع مثيراً في السعودية.'
+  },
+
+  // ── الاتصالات والإعلام ───────────────────────────────────────────
+  telecom_wireless:{
+    label:'الاتصالات اللاسلكية',emoji:'📶',group:'الاتصالات والإعلام',
+    forwardPE:35.6, peRange:[15,45], pegActual:1.29, pegFair:1.6, pegyFair:1.2,
+    damoRow:'Telecom (Wireless) — Forward PE: 35.6 | PEG: 1.29 | Growth: 15.1%',
+    note:'PEG معقول (1.29). Forward PE مرتفع بسبب الشركات الخاسرة في العينة. توزيعات جيدة تدعم PEGY.'
+  },
+  telecom_services:{
+    label:'خدمات الاتصالات (ثابت/إنترنت)',emoji:'🌐',group:'الاتصالات والإعلام',
+    forwardPE:26.5, peRange:[12,35], pegActual:0.13, pegFair:1.0, pegyFair:0.8,
+    damoRow:'Telecom. Services — Forward PE: 26.5 | PEG: 0.13 | Growth: 59.4%',
+    note:'⚠ PEG 0.13 غير حقيقي — بسبب توقعات نمو استثنائية (59.4%) ربما غير قابلة للتحقق. تعامل مع هذا الرقم بحذر شديد.'
+  },
+  entertainment:{
+    label:'الترفيه والإعلام',emoji:'🎬',group:'الاتصالات والإعلام',
+    forwardPE:42.7, peRange:[20,60], pegActual:5.64, pegFair:4.0, pegyFair:3.5,
+    damoRow:'Entertainment — Forward PE: 42.7 | PEG: 5.64 | Growth: 5.8%',
+    note:'PEG مرتفع (5.64) بسبب نمو بطيء (5.8%). الإعلام الرقمي (streaming) يتداول بعلاوة على التقليدي.'
+  },
+
+  // ── المرافق والبنية التحتية ──────────────────────────────────────
+  power_utility:{
+    label:'المرافق — كهرباء وطاقة',emoji:'💡',group:'المرافق والبنية التحتية',
+    forwardPE:17.6, peRange:[14,24], pegActual:2.19, pegFair:2.8, pegyFair:1.8,
+    damoRow:'Power — Forward PE: 17.6 | PEG: 2.19 | Growth: 9.6% | Utility (General): PEG: 2.96',
+    note:'PEG مرتفع طبيعي (نمو بطيء 9.6%). PEGY هو المؤشر الأهم — التوزيعات جزء جوهري من العائد الإجمالي.'
+  },
+  water_utility:{
+    label:'المرافق — مياه',emoji:'💧',group:'المرافق والبنية التحتية',
+    forwardPE:21.3, peRange:[16,28], pegActual:2.64, pegFair:3.0, pegyFair:2.0,
+    damoRow:'Utility (Water) — Forward PE: 21.3 | PEG: 2.64 | Growth: 7.7%',
+    note:'أكثر استقراراً من الكهرباء. نمو بطيء (7.7%) لكن مضمون. توزيعات ثابتة تجعل PEGY المقياس الأهم.'
+  },
+  transport:{
+    label:'النقل والشحن',emoji:'🚢',group:'المرافق والبنية التحتية',
+    forwardPE:19.8, peRange:[12,28], pegActual:0.84, pegFair:1.2, pegyFair:1.0,
+    damoRow:'Transportation — Forward PE: 19.8 | PEG: 0.84 | Growth: 15.8%',
+    note:'PEG منخفض (0.84) مع نمو معقول (15.8%). حساس لأسعار الوقود وسلاسل الإمداد العالمية.'
+  },
+  transport_rail:{
+    label:'السكك الحديدية',emoji:'🚂',group:'المرافق والبنية التحتية',
+    forwardPE:20.5, peRange:[15,26], pegActual:2.72, pegFair:3.0, pegyFair:2.2,
+    damoRow:'Transportation (Railroads) — Forward PE: 20.5 | PEG: 2.72 | Growth: 7.7%',
+    note:'نمو بطيء (7.7%) → PEG مرتفع طبيعي. الشبكات الحديدية تمتلك خنادق اقتصادية ممتازة (موانع دخول ضخمة).'
+  },
+
+  // ── أخرى ─────────────────────────────────────────────────────────
+  farming:{
+    label:'الزراعة والأغذية الزراعية',emoji:'🌾',group:'أخرى',
+    forwardPE:19.3, peRange:[12,26], pegActual:1.83, pegFair:2.2, pegyFair:1.8,
+    damoRow:'Farming/Agriculture — Forward PE: 19.3 | PEG: 1.83 | Growth: 12.0%',
+    note:'PEG معقول (1.83). متأثر بأسعار السلع الزراعية العالمية والطقس. أهمية متزايدة في سياق الأمن الغذائي.'
+  },
+  education:{
+    label:'التعليم',emoji:'🎓',group:'أخرى',
+    forwardPE:18.1, peRange:[12,26], pegActual:0.79, pegFair:1.2, pegyFair:1.0,
+    damoRow:'Education — Forward PE: 18.1 | PEG: 0.79 | Growth: 19.0%',
+    note:'PEG منخفض (0.79) مع نمو جيد (19%). قطاع واعد في الأسواق الناشئة. رؤية 2030 تدعمه في السعودية.'
+  },
+  auto:{
+    label:'السيارات والمركبات',emoji:'🚗',group:'أخرى',
+    forwardPE:15.1, peRange:[8,22], pegActual:1.27, pegFair:1.6, pegyFair:1.3,
+    damoRow:'Auto Parts — Forward PE: 15.1 | PEG: 1.27 | Growth: 16.0%',
+    note:'نأخذ Auto Parts كمرجع (أكثر ثباتاً من صُنّاع السيارات). صنّاع السيارات (Auto & Truck: PEG 11.71) مضلّل بسبب خسائر الكهربائية.'
+  }
+};
+
+// ════════════════════════════════════════════════════════
+//  STORAGE
+// ════════════════════════════════════════════════════════
+let portfolio=[];
+const KEY='stkAna_damo_v2';
+function loadPortfolio(){try{const r=localStorage.getItem(KEY);portfolio=r?JSON.parse(r):[];}catch(e){portfolio=[];}updateCount();}
+function savePortfolioLS(){try{localStorage.setItem(KEY,JSON.stringify(portfolio));}catch(e){}}
+function updateCount(){document.getElementById('portfolioCount').textContent=portfolio.length;}
+
+// ════════════════════════════════════════════════════════
+//  TABS
+// ════════════════════════════════════════════════════════
+function switchTab(e,id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  e.currentTarget.classList.add('active');
+  if(id==='portfolio')renderPortfolio();
+  if(id==='benchmarks')renderBenchmarks();
+}
+function goCalcTab(){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-calc').classList.add('active');
+  document.querySelector('.tab-btn').classList.add('active');
+}
+
+// ════════════════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════════════════
+function getPEVerdict(pe,sec){if(pe<sec.peRange[0])return'cheap';if(pe>sec.peRange[1])return'expensive';return'fair';}
+function getPEGVerdict(val,fair){if(val<1)return'cheap';if(val<=fair)return'fair';return'expensive';}
+function vLabel(v){return{cheap:'🟢 رخيص',fair:'🟡 عادل',expensive:'🔴 غالي'}[v];}
+function vColor(v){return{cheap:'var(--cheap)',fair:'var(--fair)',expensive:'var(--expensive)'}[v];}
+function vClass(v){return{cheap:'val-cheap',fair:'val-fair',expensive:'val-exp'}[v];}
+function showToast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';setTimeout(()=>t.classList.remove('show'),2800);}
+
+function updateSectorInfo(){
+  const s=document.getElementById('sector').value;
+  const box=document.getElementById('sectorInfo');
+  if(!s||!SECTORS[s]){box.classList.remove('visible');return;}
+  const sec=SECTORS[s];
+  box.innerHTML=`<strong>📌 ${sec.emoji} ${sec.label}</strong><br>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent)">${sec.damoRow}</span><br>
+    Forward P/E النطاق: <strong>${sec.peRange[0]}x – ${sec.peRange[1]}x</strong> &nbsp;|&nbsp;
+    PEG متوسط القطاع: <strong>${sec.pegActual}</strong> &nbsp;|&nbsp;
+    حد PEG العادل: <strong>≤ ${sec.pegFair}</strong> &nbsp;|&nbsp;
+    حد PEGY العادل: <strong>≤ ${sec.pegyFair}</strong><br>
+    <span style="opacity:0.8;font-size:0.76rem">${sec.note}</span>`;
+  box.classList.add('visible');
+}
+
+// ════════════════════════════════════════════════════════
+//  CALCULATE
+// ════════════════════════════════════════════════════════
+let lastCalc=null;
+function calculate(){
+  const name=document.getElementById('stockName').value.trim();
+  const sk=document.getElementById('sector').value;
+  const price=parseFloat(document.getElementById('price').value);
+  const eps=parseFloat(document.getElementById('eps').value);
+  const growth=parseFloat(document.getElementById('growth').value);
+  const divAmt=parseFloat(document.getElementById('dividend').value)||0;
+  const errEl=document.getElementById('errorMsg');
+  if(!name||!sk||isNaN(price)||price<=0||isNaN(eps)||eps<=0||isNaN(growth)||growth<=0){
+    errEl.style.display='block';setTimeout(()=>errEl.style.display='none',3500);return;
+  }
+  const sec=SECTORS[sk];
+  const pe=price/eps, peg=pe/growth;
+  const dy=divAmt>0?(divAmt/price)*100:0;
+  const pegy=divAmt>0?pe/(growth+dy):null;
+  const peV=getPEVerdict(pe,sec);
+  const pegV=getPEGVerdict(peg,sec.pegFair);
+  const pegyV=pegy!==null?getPEGVerdict(pegy,sec.pegyFair):null;
+  const sc={cheap:0,fair:0,expensive:0};
+  sc[peV]++;sc[pegV]+=2;if(pegyV)sc[pegyV]++;
+  const mx=Math.max(sc.cheap,sc.fair,sc.expensive);
+  const overall=sc.expensive===mx?'expensive':sc.cheap===mx?'cheap':'fair';
+  lastCalc={name,sectorKey:sk,price,eps,growth,divAmt,pe,peg,divYield:dy,pegy,overall,ts:Date.now()};
+  document.getElementById('displayName').textContent=name;
+  document.getElementById('displaySector').innerHTML=`<span class="sector-badge">${sec.emoji} ${sec.label}</span>`;
+  document.getElementById('mainVerdict').innerHTML=`<div class="verdict ${overall}">${vLabel(overall)}</div>`;
+  setM('pe',pe.toFixed(1)+'x',`Damodaran: ${sec.peRange[0]}–${sec.peRange[1]}x`,peV,Math.min(pe/sec.peRange[1]*75,100));
+  setM('peg',peg.toFixed(2),`متوسط القطاع: ${sec.pegActual} | عادل ≤ ${sec.pegFair}`,pegV,Math.min(peg/(sec.pegFair*2)*100,100));
+  if(pegy!==null){setM('pegy',pegy.toFixed(2),`PEGY عادل ≤ ${sec.pegyFair}`,pegyV,Math.min(pegy/(sec.pegyFair*2)*100,100));}
+  else{document.getElementById('pegyValue').textContent='N/A';document.getElementById('pegyValue').className='metric-value val-neutral';document.getElementById('pegySub').textContent='لا توزيعات';document.getElementById('pegyBar').style.width='0%';}
+  const yc=dy>=4?'val-cheap':dy>=2?'val-fair':'val-neutral';
+  document.getElementById('yieldValue').textContent=dy>0?dy.toFixed(2)+'%':'0%';
+  document.getElementById('yieldValue').className='metric-value '+yc;
+  document.getElementById('yieldSub').textContent=dy>=4?'عائد مرتفع ممتاز':dy>=2?'عائد معقول':dy>0?'عائد منخفض':'لا توزيعات';
+  document.getElementById('yieldBar').style.width=Math.min(dy/8*100,100)+'%';
+  document.getElementById('yieldBar').style.background=dy>=4?'var(--cheap)':'var(--fair)';
+  const tb=document.getElementById('breakdownBody');tb.innerHTML='';
+  addR(tb,'مكرر الربح (P/E)',pe.toFixed(2)+'x',`${sec.peRange[0]}–${sec.peRange[1]}x`,peV);
+  addR(tb,'PEG (السعر/النمو)',peg.toFixed(3),`متوسط القطاع: ${sec.pegActual} | عادل ≤ ${sec.pegFair}`,pegV);
+  if(pegy!==null)addR(tb,'PEGY (مع التوزيعات)',pegy.toFixed(3),`≤ ${sec.pegyFair} عادل`,pegyV);
+  addR(tb,'ربحية السهم EPS',eps.toFixed(2)+' ر.س','—',null);
+  addR(tb,'معدل النمو المتوقع',growth.toFixed(1)+'%',`متوسط القطاع: ${sec.pegActual>0?(growth).toFixed(0):'-'}%`,null);
+  if(divAmt>0)addR(tb,'عائد التوزيعات',dy.toFixed(2)+'%',dy>=4?'ممتاز (>4%)':'< 4%',dy>=4?'cheap':dy>=2?'fair':null);
+  document.getElementById('interpretation').innerHTML=buildInterp(lastCalc,sec,overall);
+  const r=document.getElementById('results');r.style.display='block';
+  document.getElementById('saveBtn').style.display='inline-flex';
+  r.querySelectorAll('.animate').forEach(el=>{el.style.opacity='0';el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+  setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function setM(id,val,sub,v,pct){
+  document.getElementById(id+'Value').textContent=val;
+  document.getElementById(id+'Value').className='metric-value '+vClass(v);
+  document.getElementById(id+'Sub').textContent=sub;
+  const b=document.getElementById(id+'Bar');
+  b.style.background=vColor(v);
+  setTimeout(()=>{b.style.width=pct+'%';},150);
+}
+function addR(tb,label,val,bench,v){
+  const tr=document.createElement('tr');
+  const vh=v?`<span style="color:${vColor(v)};font-weight:600">${vLabel(v)}</span>`:'<span style="color:var(--muted)">—</span>';
+  tr.innerHTML=`<td class="td-label">${label}</td><td class="td-value">${val}</td><td class="td-bench">${bench}</td><td>${vh}</td>`;
+  tb.appendChild(tr);
+}
+function buildInterp(d,sec,overall){
+  const {pe,peg,pegy,divYield,growth}=d;
+  const lines=[];
+  if(pe<sec.peRange[0])lines.push(`مكرر الربح <strong>${pe.toFixed(1)}x</strong> أقل من نطاق Damodaran (${sec.peRange[0]}–${sec.peRange[1]}x) — إشارة إلى تقييم منخفض نسبياً.`);
+  else if(pe>sec.peRange[1])lines.push(`مكرر الربح <strong>${pe.toFixed(1)}x</strong> أعلى من نطاق Damodaran (${sec.peRange[0]}–${sec.peRange[1]}x) — يستوجب نمواً استثنائياً.`);
+  else lines.push(`مكرر الربح <strong>${pe.toFixed(1)}x</strong> ضمن نطاق Damodaran للقطاع (${sec.peRange[0]}–${sec.peRange[1]}x).`);
+  if(peg<1)lines.push(`PEG = <strong>${peg.toFixed(2)}</strong> — أقل من 1، إشارة قوية وفق Peter Lynch بأن السهم رخيص بالنسبة لنموه. متوسط القطاع: ${sec.pegActual}.`);
+  else if(peg<=sec.pegFair)lines.push(`PEG = <strong>${peg.toFixed(2)}</strong> — ضمن النطاق العادل (≤ ${sec.pegFair}). متوسط Damodaran للقطاع: ${sec.pegActual}.`);
+  else lines.push(`PEG = <strong>${peg.toFixed(2)}</strong> — أعلى من الحد العادل (${sec.pegFair}). يُدفع علاوة فوق المستوى المرجعي (${sec.pegActual}).`);
+  if(pegy!==null){
+    if(pegy<1)lines.push(`PEGY = <strong>${pegy.toFixed(2)}</strong> — ممتاز. التوزيعات ${divYield.toFixed(1)}% تعزز جاذبية التقييم بشكل ملحوظ.`);
+    else if(pegy<=sec.pegyFair)lines.push(`PEGY = <strong>${pegy.toFixed(2)}</strong> — عادل وفق معايير القطاع (≤ ${sec.pegyFair}).`);
+    else lines.push(`PEGY = <strong>${pegy.toFixed(2)}</strong> — مرتفع حتى مع التوزيعات.`);
+  }else{lines.push(`لا توزيعات — التقييم يعتمد على PEG وحده.`);}
+  const s={cheap:`<strong style="color:var(--cheap)">✅ الخلاصة: السهم يبدو رخيصاً</strong> مقارنةً بمعايير Damodaran العالمية لقطاعه.`,fair:`<strong style="color:var(--fair)">⚖️ الخلاصة: تقييم عادل</strong> وفق المعايير العالمية.`,expensive:`<strong style="color:var(--expensive)">⚠️ الخلاصة: السهم يبدو غالياً</strong> مقارنةً بمعايير Damodaran.`};
+  lines.push(s[overall]);
+  lines.push(`<span style="color:var(--muted);font-size:0.76rem">المعايير من Damodaran (NYU) يناير 2026. للأغراض التعليمية فقط — ليس توصية استثمارية.</span>`);
+  return lines.map(l=>`<p style="margin-bottom:0.5rem">${l}</p>`).join('');
+}
+
+// ════════════════════════════════════════════════════════
+//  PORTFOLIO
+// ════════════════════════════════════════════════════════
+function saveStock(){
+  if(!lastCalc)return;
+  const idx=portfolio.findIndex(s=>s.name.toLowerCase()===lastCalc.name.toLowerCase());
+  if(idx>=0){portfolio[idx]={...lastCalc};showToast(`✏️ تم تحديث ${lastCalc.name}`,'info');}
+  else{portfolio.push({...lastCalc});showToast(`💾 تم حفظ ${lastCalc.name}`);}
+  savePortfolioLS();updateCount();
+}
+function loadStock(i){
+  const s=portfolio[i];
+  document.getElementById('stockName').value=s.name;
+  document.getElementById('sector').value=s.sectorKey;
+  document.getElementById('price').value=s.price;
+  document.getElementById('eps').value=s.eps;
+  document.getElementById('growth').value=s.growth;
+  document.getElementById('dividend').value=s.divAmt||'';
+  updateSectorInfo();goCalcTab();
+  setTimeout(()=>calculate(),80);
+  showToast(`📂 تم تحميل ${s.name}`,'info');
+}
+function deleteStock(i){
+  const nm=portfolio[i].name;
+  portfolio.splice(i,1);savePortfolioLS();updateCount();renderPortfolio();
+  showToast(`🗑 تم حذف ${nm}`,'error');
+}
+function clearAllStocks(){
+  if(!portfolio.length){showToast('المحفظة فارغة','error');return;}
+  if(!confirm(`حذف جميع الأسهم (${portfolio.length})؟`))return;
+  portfolio=[];savePortfolioLS();updateCount();renderPortfolio();
+  showToast('🗑 تم مسح المحفظة','error');
+}
+function renderPortfolio(){
+  const c=document.getElementById('portfolioList');
+  if(!portfolio.length){c.innerHTML=`<div class="portfolio-empty"><div class="pe-icon">📭</div><p>لا توجد أسهم محفوظة</p><p style="font-size:0.76rem;margin-top:0.35rem;opacity:0.6">احسب تقييم سهم ثم اضغط "حفظ في المحفظة"</p></div>`;return;}
+  c.innerHTML=`<div class="stock-list">${portfolio.map((s,i)=>siHTML(s,i)).join('')}</div>`;
+}
+function siHTML(s,i){
+  const sec=SECTORS[s.sectorKey];
+  const date=new Date(s.ts).toLocaleDateString('ar-SA',{day:'numeric',month:'short'});
+  const pegV=s.peg<1?'cheap':s.peg<=(sec?sec.pegFair:2)?'fair':'expensive';
+  const pyStr=s.pegy!==null?s.pegy.toFixed(2):'N/A';
+  return `<div class="stock-item">
+    <div style="min-width:110px"><div class="si-name">${s.name}</div><div class="si-sector">${sec?sec.emoji:''} ${sec?sec.label:s.sectorKey}</div></div>
+    <div class="si-metrics">
+      <div class="si-metric"><div class="si-metric-val" style="color:var(--accent)">${s.pe.toFixed(1)}x</div><div class="si-metric-lbl">P/E</div></div>
+      <div class="si-metric"><div class="si-metric-val" style="color:${vColor(pegV)}">${s.peg.toFixed(2)}</div><div class="si-metric-lbl">PEG</div></div>
+      <div class="si-metric"><div class="si-metric-val" style="color:var(--muted)">${pyStr}</div><div class="si-metric-lbl">PEGY</div></div>
+      <div class="si-metric"><div class="si-metric-val" style="color:var(--muted)">${s.price.toFixed(1)}</div><div class="si-metric-lbl">السعر</div></div>
+    </div>
+    <div><div class="verdict ${s.overall}" style="font-size:0.75rem;padding:0.26rem 0.7rem">${vLabel(s.overall)}</div></div>
+    <div class="si-date">${date}</div>
+    <div class="si-actions">
+      <button class="btn-load" onclick="loadStock(${i})">📂 تحميل</button>
+      <button class="btn-danger" onclick="deleteStock(${i})">🗑</button>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════
+//  BENCHMARKS TABLE
+// ════════════════════════════════════════════════════════
+function renderBenchmarks(){
+  // Group sectors
+  const groups={};
+  Object.entries(SECTORS).forEach(([k,s])=>{
+    if(!groups[s.group])groups[s.group]=[];
+    groups[s.group].push([k,s]);
+  });
+  let html=`<thead><tr>
+    <th>القطاع</th>
+    <th>Forward P/E (نطاق)</th>
+    <th>PEG متوسط Damodaran</th>
+    <th>حد PEG العادل</th>
+    <th>حد PEGY العادل</th>
+    <th>مصدر Damodaran</th>
+  </tr></thead><tbody>`;
+  Object.entries(groups).forEach(([grp,items])=>{
+    html+=`<tr class="group-header"><td colspan="6">📂 ${grp}</td></tr>`;
+    items.forEach(([k,s])=>{
+      const pc=s.pegActual<1?'var(--cheap)':s.pegActual<=2?'var(--fair)':'var(--expensive)';
+      const fc=s.pegFair<=1.5?'var(--cheap)':s.pegFair<=2.5?'var(--fair)':'var(--expensive)';
+      html+=`<tr>
+        <td><strong>${s.emoji} ${s.label}</strong></td>
+        <td class="bt-mono" style="color:#7ab8ff">${s.peRange[0]}x – ${s.peRange[1]}x</td>
+        <td class="bt-mono"><span style="color:${pc};font-weight:700">${s.pegActual}</span></td>
+        <td class="bt-mono"><span style="color:${fc};font-weight:600">≤ ${s.pegFair}</span></td>
+        <td class="bt-mono" style="color:var(--muted)">≤ ${s.pegyFair}</td>
+        <td style="font-size:0.71rem;color:var(--muted);line-height:1.4">${s.damoRow}</td>
+      </tr>`;
+    });
+  });
+  html+=`</tbody>`;
+  document.getElementById('benchTable').innerHTML=html;
+  document.getElementById('benchNotes').innerHTML=`
+    <strong style="color:var(--fair)">📌 كيف تقرأ هذه الجداول بشكل صحيح:</strong><br>
+    • <strong style="color:var(--text)">PEG < 1</strong> = رخيص في أي قطاع — القاعدة الذهبية لـ Peter Lynch<br>
+    • <strong style="color:var(--text)">PEG مرتفع ≠ غالٍ دائماً</strong> — في قطاعات النمو البطيء (مرافق، نفط) PEG مرتفع هو الطبيعي<br>
+    • <strong style="color:var(--text)">المطاعم والترفيه</strong>: PEG 5–9 — لا تستخدم PEG كمعيار رئيسي، استخدم P/S أو EV/EBITDA<br>
+    • <strong style="color:var(--text)">REIT</strong>: استخدم P/FFO بدلاً من P/E — أكثر دقة لهذا القطاع<br>
+    • <strong style="color:var(--text)">Biotech</strong>: معظم الشركات خاسرة — PEG غير موثوق، ركّز على خط الأدوية والتدفق النقدي<br>
+    • <strong style="color:var(--text)">إجمالي السوق</strong>: Forward PE = 27.7 | PEG = 1.90 (Damodaran يناير 2026)<br>
+    <span style="opacity:0.6;font-size:0.76rem">المصدر: pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/pedata.html — January 2026 — 5,994 firms</span>`;
+}
+
+// ════════════════════════════════════════════════════════
+//  MISC
+// ════════════════════════════════════════════════════════
+function toggleFormulas(){
+  const b=document.getElementById('formulaBody'),a=document.getElementById('formulaArrow');
+  b.classList.toggle('open');a.textContent=b.classList.contains('open')?'▼':'▶';
+}
+function resetForm(){
+  ['stockName','price','eps','growth','dividend'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sector').value='';
+  document.getElementById('sectorInfo').classList.remove('visible');
+  document.getElementById('results').style.display='none';
+  document.getElementById('saveBtn').style.display='none';
+  lastCalc=null;
+}
+loadPortfolio();
+</script>
+</body>
+</html>
